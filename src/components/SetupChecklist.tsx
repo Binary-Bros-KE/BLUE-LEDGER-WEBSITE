@@ -1,5 +1,5 @@
 import { Container } from "@/components/Container";
-import { SUPPORT_PHONE, SUPPORT_PHONE_DISPLAY, whatsappHref } from "@/lib/contact";
+import { CONTACT_PHONE, CONTACT_PHONE_DISPLAY, whatsappHref } from "@/lib/contact";
 
 export function SetupChecklist() {
   return <section id="setup" className="scroll-mt-24 bg-cream-dark px-6 py-16 sm:px-8">
@@ -13,7 +13,7 @@ export function SetupChecklist() {
           { title: "Quote & support", items: ["Confirm software, hardware and migration help as separate line items.", "Agree billing, ongoing charges and the support terms included in your package.", "Keep the support contact and explain the screen, device and problem when asking for help."] },
         ].map(group => <article key={group.title} className="border border-navy/20 bg-white p-6"><h3 className="font-display text-[24px] leading-[1.2]">{group.title}</h3><ul className="mt-5 list-disc space-y-3 pl-5 text-[14px] leading-[1.8] text-navy/80">{group.items.map(item => <li key={item}>{item}</li>)}</ul></article>)}
       </div>
-      <p className="mt-6 text-sm leading-relaxed">Existing setup? <a href={whatsappHref(SUPPORT_PHONE,"support")} target="_blank" rel="noopener noreferrer" className="font-bold text-blue underline underline-offset-4">WhatsApp support: {SUPPORT_PHONE_DISPLAY}</a></p>
+      <p className="mt-6 text-sm leading-relaxed">Existing setup? <a href={whatsappHref(CONTACT_PHONE,"support")} target="_blank" rel="noopener noreferrer" className="font-bold text-blue underline underline-offset-4">WhatsApp support: {CONTACT_PHONE_DISPLAY}</a></p>
     </Container>
   </section>;
 }

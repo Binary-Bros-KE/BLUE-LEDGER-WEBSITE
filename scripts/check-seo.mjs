@@ -47,7 +47,7 @@ for (const [route, file, topic] of pages) {
   assert.equal(organization[0].name, "Trylist Solutions Ltd");
   assert.equal(organization[0].url, "https://trylistsolutions.co.ke/");
   assert.equal(organization[0]["@id"], `${site}/#organization`);
-  assert.equal(organization[0].contactPoint.length, 2);
+  assert.equal(organization[0].contactPoint.length, 1);
   const website = graph.find(item => item["@type"] === "WebSite");
   assert.equal(website?.publisher?.["@id"], organization[0]["@id"]);
   const page = graph.find(item => ["WebPage", "AboutPage", "ContactPage", "CollectionPage"].includes(item["@type"]));

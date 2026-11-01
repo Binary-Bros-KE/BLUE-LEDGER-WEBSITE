@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { ArrowUpRight, Mail, Phone, X } from "lucide-react";
-import { CONTACT_TITLES, emailHref, SALES_PHONE, SALES_PHONE_DISPLAY, SUPPORT_PHONE, SUPPORT_PHONE_DISPLAY, whatsappHref, type ContactIntent } from "@/lib/contact";
+import { CONTACT_PHONE, CONTACT_PHONE_DISPLAY, CONTACT_TITLES, emailHref, whatsappHref, type ContactIntent } from "@/lib/contact";
 
 // ---------------------------------------------------------------------------
 // Contact channels. Every CTA on the site opens this modal instead of going
@@ -65,18 +65,10 @@ const mailtoHref = (email: string) =>
 
 const CHANNELS: Channel[] = [
   {
-    key: "wa-sales",
+    key: "whatsapp",
     label: "WhatsApp",
-    sub: `Sales Consultant · ${SALES_PHONE_DISPLAY}`,
-    href: waHref(SALES_PHONE),
-    color: "#25D366",
-    icon: <WhatsAppIcon className={ICON_CLASS} />,
-  },
-  {
-    key: "wa-support",
-    label: "WhatsApp",
-    sub: `BL Support · ${SUPPORT_PHONE_DISPLAY}`,
-    href: waHref(SUPPORT_PHONE),
+    sub: `Blue Ledger team · ${CONTACT_PHONE_DISPLAY}`,
+    href: waHref(CONTACT_PHONE),
     color: "#25D366",
     icon: <WhatsAppIcon className={ICON_CLASS} />,
   },
@@ -176,11 +168,11 @@ function ContactDialog({ intent, onClose }: { intent: ContactIntent; onClose: ()
         <button ref={closeButton} type="button" onClick={() => dialog.current?.close()} aria-label="Close contact dialog" className="grid size-9 flex-none place-items-center border border-navy/20 hover:bg-navy hover:text-cream"><X className="size-5" aria-hidden="true" /></button>
       </div>
       <p className="mt-5 text-[14px] leading-[1.8] text-navy/80">
-        {intent === "trial" ? "Your 30-day trial is arranged with our team. Choose WhatsApp or email, tell us about your shop and devices, and agree the setup steps together. No card is required." : intent === "quote" ? "Share your locations, counters and existing equipment. Ask for software, hardware, onboarding and support to be itemised in your quote." : intent === "demo" ? "Choose WhatsApp or email to arrange a walkthrough of the sales, stock and receipt tasks your shop needs." : "Use the sales or support channel that matches your question. Choosing a channel opens the service; you decide when to send your message."}
+        {intent === "trial" ? "Your 30-day trial is arranged with our team. Choose WhatsApp or email, tell us about your shop and devices, and agree the setup steps together. No card is required." : intent === "quote" ? "Share your locations, counters and existing equipment. Ask for software, hardware, onboarding and support to be itemised in your quote." : intent === "demo" ? "Choose WhatsApp or email to arrange a walkthrough of the sales, stock and receipt tasks your shop needs." : "Choose WhatsApp or email for sales or support questions. Choosing a channel opens the service; you decide when to send your message."}
       </p>
       <ul className="mt-6 border-t border-dashed border-navy/25">
         {CHANNELS.map(channel => {
-          const href = channel.key === "wa-sales" ? whatsappHref(SALES_PHONE, intent) : channel.key === "wa-support" ? whatsappHref(SUPPORT_PHONE, "support") : channel.key === "email" ? emailHref(intent) : channel.href;
+          const href = channel.key === "whatsapp" ? whatsappHref(CONTACT_PHONE, intent) : channel.key === "email" ? emailHref(intent) : channel.href;
           return (
             <li key={channel.key} className="border-b border-dashed border-navy/25">
               <a href={href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 py-3.5">
