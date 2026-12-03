@@ -20,6 +20,7 @@ const COMPANY_LINKS = [
   { href: "/about", label: "About Blue Ledger" },
   { href: "/contact", label: "Contact sales & support" },
   { href: "/contact#privacy", label: "Data & privacy" },
+  { href: "/#sales-partners", label: "Become a sales partner" },
 ];
 
 const FOOTER_LINK_CLASS = "py-0 text-left text-[13px] leading-[2.4] text-cream/70 transition hover:text-white";

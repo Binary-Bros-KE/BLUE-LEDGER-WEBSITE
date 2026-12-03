@@ -13,6 +13,7 @@ import { OfflineManifesto } from "@/components/OfflineManifesto";
 import { Pricing } from "@/components/Pricing";
 import { ProductTour } from "@/components/ProductTour";
 import { ProductDemo } from "@/components/ProductDemo";
+import { SalesPartners } from "@/components/SalesPartners";
 import {
   HERO_IMAGE_SRC,
   HERO_PRODUCT_IMAGE_SRC,
@@ -78,6 +79,7 @@ export default function Home() {
         <CustomerFeedback />
         <Pricing />
         <Faq />
+        <SalesPartners />
         <FinalCta logoSrc={LOGO_SRC} />
       </main>
       <Footer logoSrc={LOGO_SRC} />
