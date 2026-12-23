@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { SOLUTIONS } from "@/lib/solutions";
 
+// Written out at build time (the site is a static export).
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // Add public, canonical marketing pages here as they are published.
   // Omit lastModified until actual content modification dates are available.
